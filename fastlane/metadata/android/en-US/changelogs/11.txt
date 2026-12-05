@@ -1,0 +1,6 @@
+- New warm editorial look across the whole app
+- Fraunces display type paired with Sora interface text
+- Floating navigation dock with custom line icons
+- Reworked home hero, search, library and downloads
+- New detail page, player overlay, settings and onboarding
+- Warmer dark, light and AMOLED palettes
