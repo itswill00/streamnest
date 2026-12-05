@@ -53,10 +53,11 @@
                         android:layout_gravity="start|center_vertical"
                         android:layout_weight="1"
                         android:ellipsize="end"
+                        android:fontFamily="@font/streamnest_display"
                         android:maxLines="2"
                         android:textColor="?attr/textColor"
-                        android:textSize="16sp"
-                        android:textStyle="bold"
+                        android:textSize="22sp"
+                        android:textStyle="normal"
                         tools:text="The Perfect Run" />
 
                     <ImageView
