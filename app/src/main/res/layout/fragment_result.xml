@@ -132,7 +132,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:clipToPadding="false"
-            android:paddingBottom="100dp">
+            android:paddingBottom="48dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -270,7 +270,7 @@
                 <FrameLayout
                     android:id="@+id/result_top_holder"
                     android:layout_width="match_parent"
-                    android:layout_height="260dp">
+                    android:layout_height="320dp">
 
                     <FrameLayout
                         android:id="@+id/result_smallscreen_holder"
@@ -296,7 +296,15 @@
 
                         <View
                             android:layout_width="match_parent"
-                            android:layout_height="140dp"
+                            android:layout_height="150dp"
+                            android:layout_gravity="top"
+                            android:alpha="0.92"
+                            android:background="@drawable/background_shadow"
+                            android:rotation="180" />
+
+                        <View
+                            android:layout_width="match_parent"
+                            android:layout_height="220dp"
                             android:layout_gravity="bottom"
                             android:background="@drawable/bg_poster_scrim" />
 
@@ -344,8 +352,8 @@
 
                             <ImageView
                                 android:id="@+id/result_poster"
-                                android:layout_width="112dp"
-                                android:layout_height="168dp"
+                                android:layout_width="104dp"
+                                android:layout_height="156dp"
                                 android:layout_gravity="bottom"
                                 android:contentDescription="@string/result_poster_img_des"
                                 android:foreground="@drawable/outline_drawable"
@@ -364,13 +372,14 @@
                                 android:id="@+id/result_title"
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
-                                android:layout_marginBottom="8dp"
+                                android:layout_marginBottom="10dp"
                                 android:ellipsize="end"
+                                android:fontFamily="@font/streamnest_display"
                                 android:letterSpacing="-0.02"
                                 android:maxLines="3"
                                 android:textColor="?attr/textColor"
-                                android:textSize="24sp"
-                                android:textStyle="bold"
+                                android:textSize="30sp"
+                                android:textStyle="normal"
                                 tools:text="The Perfect Run The Perfect Run" />
 
                             <com.lagradost.cloudstream3.widget.FlowLayout
@@ -430,12 +439,13 @@
                                     android:layout_height="wrap_content"
                                     android:ellipsize="end"
                                     android:foreground="@drawable/outline_drawable"
+                                    android:lineSpacingExtra="3dp"
                                     android:maxLines="10"
                                     android:nextFocusUp="@id/result_back"
                                     android:nextFocusDown="@id/result_bookmark_Button"
-                                    android:paddingTop="5dp"
-                                    android:textColor="?attr/textColor"
-                                    android:textSize="15sp"
+                                    android:paddingTop="8dp"
+                                    android:textColor="?attr/grayTextColor"
+                                    android:textSize="14sp"
                                     tools:text="Ryan Quicksave Romano is an eccentric adventurer with a strange power: he can create a save-point in time and redo his life whenever he dies. Arriving in New Rome, the glitzy capital of sin of a rebuilding Europe, he finds the city torn between mega-corporations, sponsored heroes, superpowered criminals, and true monsters. It's a time of chaos, where potions can grant the power to rule the world and dangers lurk everywhere. " />
 
                                 <ImageView
@@ -482,7 +492,7 @@
                         android:ellipsize="end"
                         android:maxLines="2"
                         android:textColor="?attr/grayTextColor"
-                        android:textSize="15sp"
+                        android:textSize="14sp"
                         tools:text="Cast: Joe Ligma" />
 
                     <androidx.recyclerview.widget.RecyclerView
@@ -509,7 +519,7 @@
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:textColor="?attr/grayTextColor"
-                        android:textSize="15sp"
+                        android:textSize="14sp"
                         tools:text="@string/vpn_torrent" />
 
                     <TextView
@@ -518,7 +528,7 @@
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="5dp"
                         android:textColor="?attr/grayTextColor"
-                        android:textSize="15sp"
+                        android:textSize="14sp"
                         tools:text="@string/provider_info_meta" />
 
                     <TextView
@@ -527,18 +537,19 @@
                         android:layout_height="wrap_content"
                         android:layout_marginBottom="5dp"
                         android:textColor="?attr/grayTextColor"
-                        android:textSize="15sp"
+                        android:textSize="14sp"
                         tools:text="@string/no_episodes_found" />
 
                     <TextView
                         android:id="@+id/result_tag_holder"
                         android:layout_width="wrap_content"
                         android:layout_height="wrap_content"
-                        android:layout_marginTop="10dp"
-                        android:layout_marginBottom="10dp"
+                        android:layout_marginTop="18dp"
+                        android:layout_marginBottom="8dp"
+                        android:fontFamily="@font/streamnest_display"
                         android:text="@string/result_tags"
                         android:textColor="?attr/textColor"
-                        android:textSize="17sp"
+                        android:textSize="21sp"
                         android:textStyle="normal"
                         android:visibility="gone" />
 
@@ -876,8 +887,9 @@
                                     android:layout_marginBottom="10dp"
                                     android:paddingTop="10dp"
                                     android:paddingBottom="10dp"
+                                    android:fontFamily="@font/streamnest_display"
                                     android:textColor="?attr/textColor"
-                                    android:textSize="17sp"
+                                    android:textSize="21sp"
                                     android:textStyle="normal"
                                     tools:text="8 Episodes" />
                             </com.lagradost.cloudstream3.widget.FlowLayout>

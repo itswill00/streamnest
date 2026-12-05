@@ -5,12 +5,12 @@
     android:id="@+id/episode_holder"
 
     android:layout_width="match_parent"
-    android:layout_height="56dp"
+    android:layout_height="60dp"
     android:layout_marginBottom="6dp"
 
     android:nextFocusRight="@id/download_button"
     app:cardBackgroundColor="?attr/boxItemBackground"
-    app:cardCornerRadius="12dp"
+    app:cardCornerRadius="16dp"
     app:cardElevation="0dp"
     android:foreground="@drawable/outline_drawable"
     >
@@ -95,6 +95,7 @@
 
             android:scrollHorizontally="true"
             android:singleLine="true"
+            android:fontFamily="@font/streamnest_sans"
             android:textColor="?attr/textColor"
             android:textSize="15sp"
             tools:text="Episode 1" />
