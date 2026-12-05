@@ -40,7 +40,10 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_gravity="start"
+            android:fontFamily="@font/streamnest_display"
             android:textAlignment="viewStart"
+            android:textColor="?attr/textColor"
+            android:textSize="22sp"
             style="@style/PreferenceCategoryTitleTextStyle"/>
 
         <TextView
