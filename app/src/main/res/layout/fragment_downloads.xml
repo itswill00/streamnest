@@ -87,16 +87,12 @@
             android:orientation="vertical">
 
             <TextView
+                style="@style/StreamNestScreenTitle"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="12dp"
-                android:fontFamily="@font/streamnest_sans"
-                android:letterSpacing="-0.03"
-                android:text="@string/title_downloads"
-                android:textColor="?attr/textColor"
-                android:textSize="28sp"
-                android:textStyle="bold" />
+                android:layout_marginStart="@dimen/screen_padding"
+                android:layout_marginTop="20dp"
+                android:text="@string/title_downloads" />
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -108,17 +104,25 @@
                 android:id="@+id/download_storage_appbar"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:layout_margin="10dp"
+                android:layout_marginStart="@dimen/screen_padding"
+                android:layout_marginTop="12dp"
+                android:layout_marginEnd="8dp"
+                android:layout_marginBottom="4dp"
                 android:layout_weight="1"
+                android:background="@drawable/bg_surface_card"
                 android:orientation="vertical"
+                android:padding="16dp"
                 android:visibility="visible">
 
                 <TextView
                     android:layout_width="wrap_content"
                     android:layout_height="wrap_content"
-                    android:layout_marginBottom="5dp"
+                    android:layout_marginBottom="8dp"
+                    android:fontFamily="@font/streamnest_sans"
                     android:text="@string/download_storage_text"
-                    android:textColor="?attr/textColor" />
+                    android:textColor="?attr/textColor"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
 
                 <com.facebook.shimmer.ShimmerFrameLayout
                     android:id="@+id/download_loading_bytes"
@@ -379,9 +383,12 @@
                 android:id="@+id/download_queue_text"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:fontFamily="@font/streamnest_sans"
                 android:gravity="center"
                 android:text="@string/download_queue"
-                android:textColor="?attr/textColor" />
+                android:textColor="?attr/textColor"
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
         </LinearLayout>
 
@@ -391,15 +398,15 @@
             android:layout_height="wrap_content"
             android:layout_gravity="center"
             android:layout_margin="32dp"
-            android:drawablePadding="12dp"
-            android:fontFamily="@font/streamnest_sans"
+            android:drawablePadding="16dp"
+            android:fontFamily="@font/streamnest_display"
             android:gravity="center"
-            android:lineSpacingExtra="4dp"
+            android:lineSpacingExtra="5dp"
             android:text="@string/downloads_empty"
-            android:textColor="?attr/grayTextColor"
-            android:textSize="15sp"
+            android:textColor="?attr/textColor"
+            android:textSize="22sp"
             android:visibility="gone"
-            app:drawableTint="?attr/grayTextColor"
+            app:drawableTint="?attr/colorPrimary"
             app:drawableTopCompat="@drawable/netflix_download"
             tools:visibility="visible" />
     </FrameLayout>
@@ -408,7 +415,7 @@
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:layout_gravity="bottom|end"
-        android:layout_marginBottom="50dp"
+        android:layout_marginBottom="70dp"
         android:orientation="vertical">
 
         <com.google.android.material.floatingactionbutton.FloatingActionButton
