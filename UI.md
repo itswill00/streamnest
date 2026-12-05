@@ -1,0 +1,76 @@
+# StreamNest UI system
+
+StreamNest is a media library, so the interface borrows from editorial film
+programming rather than from a generic streaming grid. The design is warm,
+quiet and poster-first: deep ink surfaces let artwork carry the screen, while a
+saffron accent and a serif display face give the app its own voice.
+
+## Colour
+
+| Token | Dark | Role |
+| --- | --- | --- |
+| `primaryBlackBackground` | `#0B0907` | App background |
+| `primaryGrayBackground` | `#12100D` | Slightly raised screens |
+| `iconGrayBackground` | `#1C1712` | Navigation dock and toolbars |
+| `boxItemBackground` | `#191510` | Cards, fields and sheets |
+| `surfaceStroke` | `#332B22` | Hairline borders |
+| `textColor` | `#F5EFE4` | Primary text |
+| `grayTextColor` | `#A89C8C` | Secondary text and icons |
+| `colorPrimary` | `#F2B35C` | Saffron accent, primary actions |
+| `colorOngoing` | `#A8C3A1` | Progress and watched states |
+| `colorAccent` | `#E2684A` | Destructive and live states |
+
+Light mode uses warm paper (`#FBF7EF`, `#F3EDE2`, `#F1E9DC`) with the same
+saffron accent and a dark ink text colour. AMOLED uses pure black while keeping
+the warm text and accent.
+
+## Type
+
+- **Fraunces** (SIL OFL) is the display face. It is used for the wordmark,
+  screen titles, hero titles, section headers and settings categories.
+- **Sora** (SIL OFL) is the interface face. It is used for body copy, labels,
+  metadata, buttons, fields, chips and player controls.
+
+The scale is intentionally narrow:
+
+| Role | Size | Face |
+| --- | --- | --- |
+| Screen title | 32sp | Fraunces semibold |
+| Section title | 23sp | Fraunces semibold |
+| Hero title | 30sp | Fraunces semibold |
+| Card title | 13sp | Sora bold |
+| Body | 14-16sp | Sora regular |
+| Meta | 12sp | Sora medium |
+
+## Shape and spacing
+
+- Screen gutter: `20dp`.
+- Section gap: `28-30dp`.
+- Poster cards: `18dp` radius plus a `1dp` hairline border.
+- Hero: full-bleed `500dp` with a `32dp` bottom radius.
+- Fields and action buttons: fully rounded pills.
+- Sheets and dialogs: `24-28dp` radius.
+- Navigation: a floating dock with `12dp` outer margin and `28dp` radius.
+
+## Components
+
+- **Navigation dock**: five custom 24dp line icons. The active item uses a soft
+  saffron indicator behind the icon and saffron tint. Labels stay visible.
+- **Home**: full-height hero with a floating brand capsule, left aligned
+  editorial title, saffron play action, and pill search below the artwork.
+- **Cards**: poster first, with a warm scrim and compact metadata. Library cards
+  put the title below the poster; search and home cards keep it over the image.
+- **Sections**: sentence-case Fraunces headings without decorative rules.
+- **Settings**: the main screen is a stack of rounded category rows, followed
+  by preference screens with bold Sora titles and secondary summaries.
+- **Empty states**: Fraunces copy, saffron icon, and a clear next action.
+
+## Rules
+
+- Never use the old teal or navy values directly. Use theme attributes.
+- Never hardcode white text over app surfaces. White is reserved for artwork
+  overlays and the player.
+- Keep body text at `12sp` or larger.
+- Keep touch targets at `44dp` or larger.
+- Use the saffron accent for one primary action per screen, not for every icon.
+- Prefer space and type hierarchy over extra borders, badges and dividers.
