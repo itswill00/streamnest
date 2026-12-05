@@ -15,6 +15,7 @@
         android:paddingTop="@dimen/navbar_height"
         app:layout_scrollFlags="scroll|enterAlways"
         app:navigationIconTint="?attr/iconColor"
-        app:titleTextColor="?attr/textColor"
+        app:titleTextAppearance="@style/StreamNestToolbarTitle"
+            app:titleTextColor="?attr/textColor"
         tools:title="Overlord" />
 </com.google.android.material.appbar.AppBarLayout>

@@ -20,6 +20,7 @@
             android:paddingTop="@dimen/navbar_height"
             app:layout_scrollFlags="scroll|enterAlways"
             app:navigationIconTint="?attr/iconColor"
+            app:titleTextAppearance="@style/StreamNestToolbarTitle"
             app:titleTextColor="?attr/textColor"
             tools:title="@string/category_provider_test">
 

@@ -38,10 +38,11 @@
             android:ellipsize="end"
             android:gravity="center_vertical"
             android:maxLines="2"
-            android:paddingStart="10dp"
+            android:fontFamily="@font/streamnest_display"
+            android:paddingStart="14dp"
             android:paddingEnd="10dp"
             android:textColor="?attr/textColor"
-            android:textSize="20sp"
+            android:textSize="26sp"
             android:textStyle="normal"
             tools:text="Hello world" />
 
