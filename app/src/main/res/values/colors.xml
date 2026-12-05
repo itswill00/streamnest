@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <color name="colorPrimary">#14B8A6</color>
+    <color name="colorPrimary">#F2B35C</color>
     <color name="colorPrimarySecond">@color/colorPrimary</color>
-    <color name="colorSearch">#182131</color> <!--#3444D1 @color/itemBackground-->
-    <color name="surfaceStroke">#22304A</color>
-    <color name="surfaceElevated">#1A2436</color>
-    <color name="surfaceScrim">#0B1220</color>
-    <color name="badgeScrim">#B30B1220</color>
-    <color name="tealSoft">#3314B8A6</color>
-    <color name="colorOngoing">#F59E0B</color> <!--FF8181-->
-    <color name="colorPrimaryDark">#0F766E</color>
-    <color name="colorAccent">#F59E0B</color> <!-- 818fff-->
+    <color name="colorSearch">#1D1813</color> <!--#3444D1 @color/itemBackground-->
+    <color name="surfaceStroke">#332B22</color>
+    <color name="surfaceElevated">#241E18</color>
+    <color name="surfaceScrim">#0B0907</color>
+    <color name="badgeScrim">#CC0B0907</color>
+    <color name="tealSoft">#26F2B35C</color>
+    <color name="colorOngoing">#A8C3A1</color> <!--FF8181-->
+    <color name="colorPrimaryDark">#B87A2A</color>
+    <color name="colorAccent">#E2684A</color> <!-- 818fff-->
 
-    <color name="primaryGrayBackground">#182131</color> <!--0f0f10 0E0E10 303135 2B2C30-->
-    <color name="primaryBlackBackground">#0B1220</color> <!--1C1C20 191a1f 19181E 202125 1C1C20-->
-    <color name="iconGrayBackground">#111A2B</color> <!--141419 202125-->
-    <color name="boxItemBackground">#162033</color> <!-- 17171B 1B1B20-->
+    <color name="primaryGrayBackground">#12100D</color> <!--0f0f10 0E0E10 303135 2B2C30-->
+    <color name="primaryBlackBackground">#0B0907</color> <!--1C1C20 191a1f 19181E 202125 1C1C20-->
+    <color name="iconGrayBackground">#1C1712</color> <!--141419 202125-->
+    <color name="boxItemBackground">#191510</color> <!-- 17171B 1B1B20-->
 
-    <color name="textColor">#E8EEF8</color> <!--FFF-->
-    <color name="grayTextColor">#94A3B8</color> <!-- 5e5f62-->
-    <color name="grayShimmer">#DCDCDC</color> <!-- 5e5f62-->
+    <color name="textColor">#F5EFE4</color> <!--FFF-->
+    <color name="grayTextColor">#A89C8C</color> <!-- 5e5f62-->
+    <color name="grayShimmer">#3A332A</color> <!-- 5e5f62-->
 
-    <color name="searchColorTransparent">#1AFFFFFF</color> <!--DADADA-->
+    <color name="searchColorTransparent">#1FFFFFFF</color> <!--DADADA-->
     <color name="transparent">#00000000</color>
 
     <color name="white">#FFF</color>
@@ -32,74 +32,74 @@
     <color name="whiteText">#FFF</color>
     <color name="blackText">#000</color>
 
-    <color name="progressBackgroundColor">#1AFFFFFF</color>
+    <color name="progressBackgroundColor">#26FFFFFF</color>
 
-    <color name="dubColorText">#121950</color> <!--3b65f5 f18c82 8294F1-->
+    <color name="dubColorText">#101A0F</color> <!--3b65f5 f18c82 8294F1-->
     <color name="amoledModeLight">#121213</color>
 
-    <color name="dubColorBg">#3B65F5</color>
-    <color name="subColorText">#571711</color> <!--F53B66 FA3D79-->
-    <color name="subColorBg">#F53B66</color>
-    <color name="typeColorText">#BEC8FF</color>
-    <color name="typeColorBg">#3700B3</color>
+    <color name="dubColorBg">#7C9A76</color>
+    <color name="subColorText">#1B0A06</color> <!--F53B66 FA3D79-->
+    <color name="subColorBg">#E2684A</color>
+    <color name="typeColorText">#F2D8B0</color>
+    <color name="typeColorBg">#4A3A28</color>
 
     <!--
     <color name="ratingColor">#4C3115</color>
     <color name="ratingColorBg">#FFA662</color>
     -->
 
-    <color name="adultColor">#FF6F63</color> <!-- same as sub color -->
+    <color name="adultColor">#F07A63</color> <!-- same as sub color -->
 
     <color name="video_ripple">#80FFFFFF</color>
     <color name="video_button_ripple">#32FFFFFF</color>
 
-    <color name="black_overlay">#66000000</color>
-    <color name="darkBarTransparent">#C0121212</color>
-    <color name="skipOpTransparent">#4D121212</color>
-    <color name="darkBar">#121212</color>
-    <color name="videoProgress">#66B5B5B5</color> <!--66B5B5B5-->
+    <color name="black_overlay">#7A0B0907</color>
+    <color name="darkBarTransparent">#D90B0907</color>
+    <color name="skipOpTransparent">#660B0907</color>
+    <color name="darkBar">#0B0907</color>
+    <color name="videoProgress">#B3F2B35C</color> <!--66B5B5B5-->
     <!--<color name="videoCache">#663D50FA</color>--> <!--66B5B5B5-->
 
-    <color name="iconColor">#94A3B8</color>
+    <color name="iconColor">#A89C8C</color>
 
     <!-- <color name="usedStorageColor">?attr/white</color>#fff-->
     <!-- <color name="freeStorageColor">?attr/grayTextColor</color> #676767-->
 
     <!--Light Mode -->
-    <color name="lightPrimaryGrayBackground">#f1f1f1</color>
-    <color name="lightBitDarkerGrayBackground">#fff</color>
-    <color name="lightGrayBackground">#eeeeee</color>
-    <color name="lightItemBackground">#eeeeee</color>
-    <color name="lightTextColor">#202125</color>
-    <color name="lightGrayTextColor">#5f6267</color>
-    <color name="lightIconColor">#5f6267</color>
+    <color name="lightPrimaryGrayBackground">#F3EDE2</color>
+    <color name="lightBitDarkerGrayBackground">#FBF7EF</color>
+    <color name="lightGrayBackground">#E9E1D3</color>
+    <color name="lightItemBackground">#F1E9DC</color>
+    <color name="lightTextColor">#211A14</color>
+    <color name="lightGrayTextColor">#6E6255</color>
+    <color name="lightIconColor">#6E6255</color>
 
     <!--Dracula Theme-->
-    <color name="DraculaPrimaryGrayBackground">#414450</color>
-    <color name="DraculaBitDarkerGrayBackground">#282a36</color>
-    <color name="DraculaGrayBackground">#44475A</color>
-    <color name="DraculaItemBackground">#373844</color>
-    <color name="DraculaTextColor">#F8F8F2</color>
-    <color name="DraculaGrayTextColor">#6272A4</color>
-    <color name="DraculaIconColor">#6272A4</color>
+    <color name="DraculaPrimaryGrayBackground">#3A3446</color>
+    <color name="DraculaBitDarkerGrayBackground">#221F2B</color>
+    <color name="DraculaGrayBackground">#332E3E</color>
+    <color name="DraculaItemBackground">#2B2735</color>
+    <color name="DraculaTextColor">#F5EFE4</color>
+    <color name="DraculaGrayTextColor">#A79BB8</color>
+    <color name="DraculaIconColor">#A79BB8</color>
 
     <!-- Lavender Dreams Theme -->
-    <color name="LavenderPrimaryGrayBackground">#f7eefc</color>
-    <color name="LavenderBitDarkerGrayBackground">#fdf0fb</color>
-    <color name="LavenderGrayBackground">#b794f6</color>
-    <color name="LavenderItemBackground">#f8f5ff</color>
-    <color name="LavenderTextColor">#2d1b47</color>
-    <color name="LavenderGrayTextColor">#9ab3ff</color>
-    <color name="LavenderIconColor">#7c3aed</color>
+    <color name="LavenderPrimaryGrayBackground">#F1E4EE</color>
+    <color name="LavenderBitDarkerGrayBackground">#FBF2F8</color>
+    <color name="LavenderGrayBackground">#D8BCD0</color>
+    <color name="LavenderItemBackground">#F7EDF4</color>
+    <color name="LavenderTextColor">#2A1C25</color>
+    <color name="LavenderGrayTextColor">#8A7285</color>
+    <color name="LavenderIconColor">#7A5A72</color>
 
     <!--Silent Blue Theme-->
-    <color name="SilentBluePrimaryGrayBackground">#282f49</color>
-    <color name="SilentBlueBitDarkerGrayBackground">#151a30</color>
-    <color name="SilentBlueGrayBackground">#3A446A</color>
-    <color name="SilentBlueItemBackground">#3A446A</color>
-    <color name="SilentBlueTextColor">#E0E1F3</color>
-    <color name="SilentBlueGrayTextColor">#7B83B0</color>
-    <color name="SilentBlueIconColor">#7B83B0</color>
+    <color name="SilentBluePrimaryGrayBackground">#252B3B</color>
+    <color name="SilentBlueBitDarkerGrayBackground">#121620</color>
+    <color name="SilentBlueGrayBackground">#333A4C</color>
+    <color name="SilentBlueItemBackground">#2A3040</color>
+    <color name="SilentBlueTextColor">#EDE9DF</color>
+    <color name="SilentBlueGrayTextColor">#9299AC</color>
+    <color name="SilentBlueIconColor">#9299AC</color>
 
     <!--Other Colors -->
     <color name="colorPrimaryBlue">#5664B7</color>
@@ -123,8 +123,8 @@
     <color name="colorPrimaryCoolBlue">#408cac</color>
     <color name="colorPrimaryLavender">#6F55AF</color>
 
-    <color name="colorTestPass">#48E484</color>
-    <color name="colorTestFail">#ea596e</color>
-    <color name="colorTestWarning">#FF9800</color>
-    <color name="playIconBackground">#B3000000</color>
+    <color name="colorTestPass">#A8C3A1</color>
+    <color name="colorTestFail">#E2684A</color>
+    <color name="colorTestWarning">#F2B35C</color>
+    <color name="playIconBackground">#B30B0907</color>
 </resources>

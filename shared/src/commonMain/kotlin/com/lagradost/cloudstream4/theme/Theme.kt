@@ -88,9 +88,9 @@ private fun CloudStreamColorScheme.toMaterial3ColorScheme() = if (isLight) {
         onBackground = onBackground,
         onSurface = onBackground,
         onSurfaceVariant = onSurfaceVariant,
-        onPrimary = Color(0xFF042F2E),
+        onPrimary = Color(0xFF14100C),
         onSecondary = Color(0xFF1C1400),
-        onTertiary = Color(0xFF042F2E),
+        onTertiary = Color(0xFF14100C),
     )
 } else {
     darkColorScheme(
@@ -104,9 +104,9 @@ private fun CloudStreamColorScheme.toMaterial3ColorScheme() = if (isLight) {
         onBackground = onBackground,
         onSurface = onBackground,
         onSurfaceVariant = onSurfaceVariant,
-        onPrimary = Color(0xFF042F2E),
+        onPrimary = Color(0xFF14100C),
         onSecondary = Color(0xFF1C1400),
-        onTertiary = Color(0xFF042F2E),
+        onTertiary = Color(0xFF14100C),
     )
 }
 

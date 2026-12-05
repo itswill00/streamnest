@@ -841,4 +841,8 @@
     <string name="installed_plugins">Installed plugins</string>
     <string name="tunneled_playback">Tunneled playback</string>
     <string name="tunneled_playback_desc">Tunneled playback may improve stuttering on 4k videos, but may also cause playback issues on unsupported devices</string>
+    <string name="home_featured">Featured</string>
+    <string name="search_subtitle">Find something to watch</string>
+    <string name="library_subtitle">Everything you saved, in one place</string>
+    <string name="settings_subtitle">Make StreamNest yours</string>
 </resources>

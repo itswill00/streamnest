@@ -6,6 +6,8 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.em
 import com.lagradost.cloudstream4.generated.resources.Res
+import com.lagradost.cloudstream4.generated.resources.fraunces_medium
+import com.lagradost.cloudstream4.generated.resources.fraunces_semibold
 import com.lagradost.cloudstream4.generated.resources.sora_bold
 import com.lagradost.cloudstream4.generated.resources.sora_extrabold
 import com.lagradost.cloudstream4.generated.resources.sora_light
@@ -25,22 +27,29 @@ object AppFont {
         Font(Res.font.sora_extrabold, weight = FontWeight.W800),
     )
 
+    /** Editorial display face for screen titles, hero titles and the wordmark. */
+    val streamNestDisplay @Composable get() = FontFamily(
+        Font(Res.font.fraunces_medium, weight = FontWeight.Medium),
+        Font(Res.font.fraunces_semibold, weight = FontWeight.SemiBold),
+    )
+
     private val defaultTypography = Typography()
 
     val typography @Composable get() = streamNestSans.let { fontFamily ->
+        val displayFamily = streamNestDisplay
         val bodyLineHeight = 1.45.em
         val headingLineHeight = 1.2.em
         Typography(
-            displayLarge = defaultTypography.displayLarge.copy(fontFamily = fontFamily, lineHeight = headingLineHeight),
-            displayMedium = defaultTypography.displayMedium.copy(fontFamily = fontFamily, lineHeight = headingLineHeight),
-            displaySmall = defaultTypography.displaySmall.copy(fontFamily = fontFamily, lineHeight = headingLineHeight),
+            displayLarge = defaultTypography.displayLarge.copy(fontFamily = displayFamily, lineHeight = headingLineHeight),
+            displayMedium = defaultTypography.displayMedium.copy(fontFamily = displayFamily, lineHeight = headingLineHeight),
+            displaySmall = defaultTypography.displaySmall.copy(fontFamily = displayFamily, lineHeight = headingLineHeight),
 
-            headlineLarge = defaultTypography.headlineLarge.copy(fontFamily = fontFamily, lineHeight = headingLineHeight),
-            headlineMedium = defaultTypography.headlineMedium.copy(fontFamily = fontFamily, lineHeight = headingLineHeight),
-            headlineSmall = defaultTypography.headlineSmall.copy(fontFamily = fontFamily, lineHeight = headingLineHeight),
+            headlineLarge = defaultTypography.headlineLarge.copy(fontFamily = displayFamily, lineHeight = headingLineHeight),
+            headlineMedium = defaultTypography.headlineMedium.copy(fontFamily = displayFamily, lineHeight = headingLineHeight),
+            headlineSmall = defaultTypography.headlineSmall.copy(fontFamily = displayFamily, lineHeight = headingLineHeight),
 
             titleLarge = defaultTypography.titleLarge.copy(
-                fontFamily = fontFamily,
+                fontFamily = displayFamily,
                 fontWeight = FontWeight.SemiBold,
                 lineHeight = headingLineHeight
             ),
