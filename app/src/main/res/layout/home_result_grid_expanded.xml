@@ -23,13 +23,15 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <androidx.cardview.widget.CardView
+        <com.google.android.material.card.MaterialCardView
             android:id="@+id/background_card"
             android:layout_width="120dp"
             android:layout_height="180dp"
             app:cardBackgroundColor="?attr/boxItemBackground"
             app:cardCornerRadius="@dimen/rounded_image_radius"
-            app:cardElevation="0dp">
+            app:cardElevation="0dp"
+            app:strokeColor="?attr/surfaceStroke"
+            app:strokeWidth="1dp">
 
             <ImageView
                 android:id="@+id/imageView"
@@ -133,7 +135,7 @@
                     android:layout_gravity="start"
                     android:textColor="?attr/colorPrimary" />
             </LinearLayout>
-        </androidx.cardview.widget.CardView>
+        </com.google.android.material.card.MaterialCardView>
 
         <TextView
             android:id="@+id/imageText"
@@ -145,11 +147,13 @@
             android:maxLines="2"
             android:minLines="2"
             android:paddingStart="2dp"
-            android:paddingTop="8dp"
+            android:paddingTop="9dp"
             android:paddingEnd="2dp"
-            android:paddingBottom="4dp"
+            android:paddingBottom="2dp"
+            android:fontFamily="@font/streamnest_sans"
             android:textColor="?attr/textColor"
             android:textSize="13sp"
+            android:textStyle="bold"
             tools:text="The Perfect Run" />
     </LinearLayout>
 </androidx.cardview.widget.CardView>
