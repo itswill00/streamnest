@@ -164,7 +164,6 @@
                 android:paddingStart="16dp"
                 android:paddingEnd="16dp"
                 android:text="@string/home_play"
-                app:cornerRadius="14dp"
                 app:icon="@drawable/ic_baseline_play_arrow_24" />
 
             <TextView
