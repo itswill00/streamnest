@@ -1,0 +1,3 @@
+- New StreamNest mark: a play triangle woven from three twigs
+- Warmer adaptive icon with a soft ink glow behind the mark
+- The mark now fills the home brand capsule and account header
