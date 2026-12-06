@@ -109,6 +109,8 @@ import com.lagradost.cloudstream3.utils.AppContextUtils.sortSubs
 import com.lagradost.cloudstream3.utils.Coroutines.ioSafe
 import com.lagradost.cloudstream3.utils.Coroutines.runOnMainThread
 import com.lagradost.cloudstream3.utils.DataStoreHelper
+import com.lagradost.cloudstream3.utils.DataStoreHelper.PreferredSource
+import com.lagradost.cloudstream3.utils.DataStoreHelper.WatchHistoryEntry
 import com.lagradost.cloudstream3.utils.DataStoreHelper.getViewPos
 import com.lagradost.cloudstream3.utils.ExtractorLink
 import com.lagradost.cloudstream3.utils.ExtractorLinkType
@@ -185,6 +187,9 @@ class GeneratorPlayer : FullScreenPlayer() {
     private lateinit var sync: SyncViewModel
 
     private var currentSelectedLink: Pair<ExtractorLink?, ExtractorUri?>? = null
+
+    private var currentHistory: WatchHistoryEntry? = null
+    private var lastHistoryWrite = 0L
     private var currentSelectedSubtitles: SubtitleData? = null
     private val currentMeta: Any? get() = viewModel.state.generatorState?.meta
     private val nextMeta: Any? get() = viewModel.state.generatorState?.nextMeta
@@ -503,6 +508,93 @@ class GeneratorPlayer : FullScreenPlayer() {
         }
     }
 
+    private fun currentParentId(): Int? =
+        (currentMeta as? ResultEpisode)?.parentId ?: (currentMeta as? ExtractorUri)?.parentId
+
+    private fun currentEpisodeId(): Int? =
+        (currentMeta as? ResultEpisode)?.id ?: (currentMeta as? ExtractorUri)?.id
+
+    private fun sourceMatches(preferred: PreferredSource, link: ExtractorLink?): Boolean {
+        if (link == null) return false
+        if (!preferred.source.equals(link.source, ignoreCase = true)) return false
+        if (preferred.name.isNotBlank() && preferred.name.equals(link.name, ignoreCase = true)) {
+            return true
+        }
+        return preferred.quality != null && preferred.quality == link.quality
+    }
+
+    private fun preferredLink(links: List<DisplayLink>): DisplayLink? {
+        val preferred = DataStoreHelper.getPreferredSource(currentParentId(), currentEpisodeId())
+            ?: return null
+        return links.firstOrNull { it.shouldUseLink && sourceMatches(preferred, it.link.first) }
+    }
+
+    private fun rememberSource(link: ExtractorLink?) {
+        if (link == null) return
+        DataStoreHelper.setPreferredSource(
+            parentId = currentParentId(),
+            episodeId = currentEpisodeId(),
+            source = link.source,
+            name = link.name,
+            quality = link.quality,
+            type = link.type.name,
+        )
+    }
+
+    private fun beginHistory(link: ExtractorLink?) {
+        val parentId = currentParentId() ?: return
+        val response = viewModel.state.generatorState?.response
+        val meta = currentMeta as? ResultEpisode
+        val now = System.currentTimeMillis()
+        currentHistory = WatchHistoryEntry(
+            sessionId = "${now}_${parentId}_${currentEpisodeId() ?: 0}",
+            parentId = parentId,
+            episodeId = currentEpisodeId(),
+            title = response?.name ?: meta?.name ?: "Unknown",
+            apiName = response?.apiName ?: meta?.apiName ?: "",
+            episode = meta?.episode ?: (currentMeta as? ExtractorUri)?.episode,
+            season = meta?.season ?: (currentMeta as? ExtractorUri)?.season,
+            posterUrl = response?.posterUrl ?: meta?.poster,
+            source = link?.source,
+            sourceName = link?.name,
+            startedAt = now,
+            updatedAt = now,
+            positionMs = 0,
+            durationMs = meta?.duration ?: 0,
+        )
+        lastHistoryWrite = 0
+        updateHistory(0, meta?.duration ?: 0, force = true)
+    }
+
+    private fun updateHistorySource(link: ExtractorLink?) {
+        if (link == null || currentHistory == null) return
+        currentHistory = currentHistory?.copy(
+            source = link.source,
+            sourceName = link.name,
+            updatedAt = System.currentTimeMillis(),
+        )
+    }
+
+    private fun updateHistory(position: Long, duration: Long, force: Boolean = false) {
+        val entry = currentHistory ?: return
+        val now = System.currentTimeMillis()
+        if (!force && now - lastHistoryWrite < 10_000L) return
+        lastHistoryWrite = now
+        currentHistory = entry.copy(
+            updatedAt = now,
+            positionMs = position.coerceAtLeast(0L),
+            durationMs = duration.coerceAtLeast(0L),
+        )
+        currentHistory?.let { DataStoreHelper.recordWatchHistory(it) }
+    }
+
+    private fun flushHistory() {
+        if (currentHistory == null) return
+        val position = runCatching { player.getPosition() ?: 0L }.getOrDefault(0L)
+        val duration = runCatching { player.getDuration() ?: 0L }.getOrDefault(0L)
+        updateHistory(position, duration, force = true)
+    }
+
     private fun loadLink(link: VideoLink?, sameEpisode: Boolean) {
         if (link == null) return
         isPlayerActive.set(true)
@@ -522,6 +614,13 @@ class GeneratorPlayer : FullScreenPlayer() {
         // uiReset() // Removed due to UX
 
         currentSelectedLink = link
+        val onlineLink = link.first
+        rememberSource(onlineLink)
+        if (currentHistory == null || !sameEpisode) {
+            beginHistory(onlineLink)
+        } else {
+            updateHistorySource(onlineLink)
+        }
         //  setEpisodes(viewModel.getAllMeta() ?: emptyList())
         setPlayerDimen(null)
         setTitle()
@@ -1620,7 +1719,8 @@ class GeneratorPlayer : FullScreenPlayer() {
 
         val links = viewModel.state.sortLinks(currentQualityProfile)
 
-        val firstAvailableLink = links.firstOrNull { it.shouldUseLink }?.link
+        val firstAvailableLink = preferredLink(links)?.link
+            ?: links.firstOrNull { it.shouldUseLink }?.link
         if (firstAvailableLink == null) {
             noLinksFound()
             return
@@ -1759,6 +1859,7 @@ class GeneratorPlayer : FullScreenPlayer() {
             currentMeta,
             nextMeta
         )
+        updateHistory(position, duration)
 
         var isOpVisible = false
         when (val meta = currentMeta) {
@@ -2219,6 +2320,7 @@ class GeneratorPlayer : FullScreenPlayer() {
 
     @MainThread
     fun releasePlayer() {
+        flushHistory()
         player.release()
         currentSelectedSubtitles = null
         currentSelectedLink = null
@@ -2230,6 +2332,7 @@ class GeneratorPlayer : FullScreenPlayer() {
     }
 
     fun exitPlayer() {
+        flushHistory()
         playerHostView?.exitFullscreen()
         player.release()
         activity?.popCurrentPage()

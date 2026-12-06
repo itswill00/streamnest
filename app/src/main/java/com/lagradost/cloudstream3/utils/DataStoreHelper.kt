@@ -56,6 +56,8 @@ const val RESULT_FAVORITES_STATE_DATA = "result_favorites_state_data"
 const val RESULT_RESUME_WATCHING = "result_resume_watching_2" // Changed due to id changes
 const val RESULT_RESUME_WATCHING_OLD = "result_resume_watching"
 const val RESULT_RESUME_WATCHING_HAS_MIGRATED = "result_resume_watching_migrated"
+const val RESULT_PREFERRED_SOURCE = "result_preferred_source"
+const val WATCH_HISTORY = "watch_history"
 const val RESULT_EPISODE = "result_episode"
 const val RESULT_SEASON = "result_season"
 const val RESULT_DUB = "result_dub"
@@ -281,6 +283,51 @@ object DataStoreHelper {
             else -> this
         }
     }
+
+    @Serializable
+    data class HistorySnapshot(
+        @JsonProperty("version") @SerialName("version") val version: Int = 1,
+        @JsonProperty("updatedAt") @SerialName("updatedAt") val updatedAt: Long,
+        @JsonProperty("resumes") @SerialName("resumes")
+        val resumes: List<DownloadObjects.ResumeWatching> = emptyList(),
+        @JsonProperty("bookmarks") @SerialName("bookmarks")
+        val bookmarks: List<BookmarkedData> = emptyList(),
+        @JsonProperty("positions") @SerialName("positions")
+        val positions: Map<String, PosDur> = emptyMap(),
+        @JsonProperty("preferredSources") @SerialName("preferredSources")
+        val preferredSources: List<PreferredSource> = emptyList(),
+        @JsonProperty("history") @SerialName("history")
+        val history: List<WatchHistoryEntry> = emptyList(),
+    )
+
+    @Serializable
+    data class PreferredSource(
+        @JsonProperty("parentId") @SerialName("parentId") val parentId: Int?,
+        @JsonProperty("episodeId") @SerialName("episodeId") val episodeId: Int?,
+        @JsonProperty("source") @SerialName("source") val source: String,
+        @JsonProperty("name") @SerialName("name") val name: String,
+        @JsonProperty("quality") @SerialName("quality") val quality: Int?,
+        @JsonProperty("type") @SerialName("type") val type: String?,
+        @JsonProperty("updatedAt") @SerialName("updatedAt") val updatedAt: Long,
+    )
+
+    @Serializable
+    data class WatchHistoryEntry(
+        @JsonProperty("sessionId") @SerialName("sessionId") val sessionId: String,
+        @JsonProperty("parentId") @SerialName("parentId") val parentId: Int,
+        @JsonProperty("episodeId") @SerialName("episodeId") val episodeId: Int?,
+        @JsonProperty("title") @SerialName("title") val title: String,
+        @JsonProperty("apiName") @SerialName("apiName") val apiName: String,
+        @JsonProperty("episode") @SerialName("episode") val episode: Int?,
+        @JsonProperty("season") @SerialName("season") val season: Int?,
+        @JsonProperty("posterUrl") @SerialName("posterUrl") val posterUrl: String?,
+        @JsonProperty("source") @SerialName("source") val source: String?,
+        @JsonProperty("sourceName") @SerialName("sourceName") val sourceName: String?,
+        @JsonProperty("startedAt") @SerialName("startedAt") val startedAt: Long,
+        @JsonProperty("updatedAt") @SerialName("updatedAt") val updatedAt: Long,
+        @JsonProperty("positionMs") @SerialName("positionMs") val positionMs: Long,
+        @JsonProperty("durationMs") @SerialName("durationMs") val durationMs: Long,
+    )
 
     fun Int.toYear(): Date =
         GregorianCalendar.getInstance().also { it.set(Calendar.YEAR, this) }.time
@@ -778,6 +825,160 @@ object DataStoreHelper {
     fun getViewPos(id: Int?): PosDur? {
         if (id == null) return null
         return getKey<PosDur>("$currentAccount/$VIDEO_POS_DUR", id.toString(), null)
+    }
+
+    fun getAllViewPos(): Map<Int, PosDur> {
+        val folder = "$currentAccount/$VIDEO_POS_DUR"
+        return getKeys(folder)?.mapNotNull { key ->
+            val id = key.removePrefix("$folder/").toIntOrNull() ?: return@mapNotNull null
+            getKey<PosDur>(folder, id.toString())?.let { id to it }
+        }?.toMap() ?: emptyMap()
+    }
+
+    private fun preferredSourceKey(parentId: Int, episodeId: Int?): String =
+        if (episodeId == null) "${parentId}_title" else "${parentId}_$episodeId"
+
+    fun setPreferredSource(
+        parentId: Int?,
+        episodeId: Int?,
+        source: String?,
+        name: String?,
+        quality: Int?,
+        type: String?,
+    ) {
+        if (parentId == null || source.isNullOrBlank()) return
+        val entry = PreferredSource(
+            parentId = parentId,
+            episodeId = episodeId,
+            source = source,
+            name = name ?: "",
+            quality = quality,
+            type = type,
+            updatedAt = System.currentTimeMillis(),
+        )
+        val folder = "$currentAccount/$RESULT_PREFERRED_SOURCE"
+        setKey(folder, preferredSourceKey(parentId, episodeId), entry)
+        // A title level preference lets the next episode start with the same provider.
+        if (episodeId != null) {
+            setKey(folder, preferredSourceKey(parentId, null), entry.copy(episodeId = null))
+        }
+    }
+
+    fun getPreferredSource(parentId: Int?, episodeId: Int?): PreferredSource? {
+        if (parentId == null) return null
+        val folder = "$currentAccount/$RESULT_PREFERRED_SOURCE"
+        return getKey<PreferredSource>(folder, preferredSourceKey(parentId, episodeId))
+            ?: if (episodeId != null) {
+                getKey<PreferredSource>(folder, preferredSourceKey(parentId, null))
+            } else null
+    }
+
+    fun getAllPreferredSources(): List<PreferredSource> {
+        val folder = "$currentAccount/$RESULT_PREFERRED_SOURCE"
+        return getKeys(folder)?.mapNotNull { getKey<PreferredSource>(it) } ?: emptyList()
+    }
+
+    fun recordWatchHistory(entry: WatchHistoryEntry) {
+        val folder = "$currentAccount/$WATCH_HISTORY"
+        setKey(folder, entry.sessionId, entry)
+        val keys = getKeys(folder) ?: return
+        if (keys.size > 1500) {
+            keys.sorted().take(keys.size - 1500).forEach { key ->
+                removeKey(folder, key.removePrefix("$folder/"))
+            }
+        }
+    }
+
+    fun getAllWatchHistory(): List<WatchHistoryEntry> {
+        val folder = "$currentAccount/$WATCH_HISTORY"
+        return getKeys(folder)
+            ?.mapNotNull { getKey<WatchHistoryEntry>(it) }
+            ?.sortedByDescending { it.updatedAt }
+            ?: emptyList()
+    }
+
+    fun clearWatchHistory() {
+        removeKeys("$currentAccount/$WATCH_HISTORY")
+    }
+
+    fun exportHistorySnapshot(): HistorySnapshot {
+        val resumes = getAllResumeStateIds()
+            .orEmpty()
+            .mapNotNull { getLastWatched(it) }
+        val bookmarks = getAllBookmarkedData()
+        val positions = getAllViewPos().mapKeys { it.key.toString() }
+        return HistorySnapshot(
+            updatedAt = System.currentTimeMillis(),
+            resumes = resumes,
+            bookmarks = bookmarks,
+            positions = positions,
+            preferredSources = getAllPreferredSources(),
+            history = getAllWatchHistory(),
+        )
+    }
+
+    /** Merges a remote snapshot with the local account without deleting newer local data. */
+    fun mergeHistorySnapshot(snapshot: HistorySnapshot): Int {
+        var changed = 0
+
+        snapshot.resumes.forEach { remote ->
+            val local = getLastWatched(remote.parentId)
+            if (local == null || remote.updateTime > local.updateTime) {
+                setLastWatched(
+                    remote.parentId,
+                    remote.episodeId,
+                    remote.episode,
+                    remote.season,
+                    remote.isFromDownload,
+                    remote.updateTime,
+                )
+                changed++
+            }
+        }
+
+        snapshot.bookmarks.forEach { remote ->
+            val id = remote.id ?: return@forEach
+            val local = getBookmarkedData(id)
+            if (local == null || remote.latestUpdatedTime > local.latestUpdatedTime) {
+                setBookmarkedData(id, remote)
+                changed++
+            }
+        }
+
+        snapshot.positions.forEach { (rawId, remote) ->
+            val id = rawId.toIntOrNull() ?: return@forEach
+            val local = getViewPos(id)
+            if (local == null || remote.position > local.position) {
+                setViewPos(id, remote.position, remote.duration)
+                changed++
+            }
+        }
+
+        snapshot.preferredSources.forEach { remote ->
+            val local = getPreferredSource(remote.parentId, remote.episodeId)
+            if (local == null || remote.updatedAt > local.updatedAt) {
+                setPreferredSource(
+                    remote.parentId,
+                    remote.episodeId,
+                    remote.source,
+                    remote.name,
+                    remote.quality,
+                    remote.type,
+                )
+                changed++
+            }
+        }
+
+        snapshot.history.forEach { remote ->
+            val folder = "$currentAccount/$WATCH_HISTORY"
+            val local = getKey<WatchHistoryEntry>(folder, remote.sessionId)
+            if (local == null || remote.updatedAt > local.updatedAt) {
+                recordWatchHistory(remote)
+                changed++
+            }
+        }
+
+        return changed
     }
 
     fun getVideoWatchState(id: Int?): VideoWatchState? {
