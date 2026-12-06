@@ -28,6 +28,8 @@ class UpdateVersionTest {
         assertTrue(isNewerVersion("v1.3.1", "1.3.0"))
         assertTrue(isNewerVersion("v1.4.0", "1.3.9"))
         assertTrue(isNewerVersion("v2.0.0", "1.99.99"))
+        assertTrue(isNewerVersion("v1.6.1.15", "1.6.1.14"))
+        assertFalse(isNewerVersion("v1.6.1.14", "1.6.1.15"))
     }
 
     @Test
@@ -46,5 +48,6 @@ class UpdateVersionTest {
     fun `score encodes version segments`() {
         assertEquals(parseVersionScore("1.3.0"), parseVersionScore("StreamNest-1.3.0.apk"))
         assertTrue(parseVersionScore("1.10.0")!! > parseVersionScore("1.9.0")!!)
+        assertTrue(parseVersionScore("1.6.1.15")!! > parseVersionScore("1.6.1")!!)
     }
 }
