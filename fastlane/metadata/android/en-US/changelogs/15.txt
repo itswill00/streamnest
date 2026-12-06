@@ -1,0 +1,3 @@
+- Statistics now appears in the Settings list
+- Remote seekbar previews no longer stall playback on slow connections
+- Downloaded local files still show seekbar thumbnails
