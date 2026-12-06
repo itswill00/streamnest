@@ -190,6 +190,7 @@ class GeneratorPlayer : FullScreenPlayer() {
 
     private var currentHistory: WatchHistoryEntry? = null
     private var lastHistoryWrite = 0L
+    private var preferredSavedForSession = false
     private var currentSelectedSubtitles: SubtitleData? = null
     private val currentMeta: Any? get() = viewModel.state.generatorState?.meta
     private val nextMeta: Any? get() = viewModel.state.generatorState?.nextMeta
@@ -563,15 +564,28 @@ class GeneratorPlayer : FullScreenPlayer() {
             durationMs = meta?.duration ?: 0,
         )
         lastHistoryWrite = 0
+        preferredSavedForSession = false
         updateHistory(0, meta?.duration ?: 0, force = true)
     }
 
     private fun updateHistorySource(link: ExtractorLink?) {
-        if (link == null || currentHistory == null) return
-        currentHistory = currentHistory?.copy(
+        val entry = currentHistory
+        if (link == null || entry == null) return
+        currentHistory = WatchHistoryEntry(
+            sessionId = entry.sessionId,
+            parentId = entry.parentId,
+            episodeId = entry.episodeId,
+            title = entry.title,
+            apiName = entry.apiName,
+            episode = entry.episode,
+            season = entry.season,
+            posterUrl = entry.posterUrl,
             source = link.source,
             sourceName = link.name,
+            startedAt = entry.startedAt,
             updatedAt = System.currentTimeMillis(),
+            positionMs = entry.positionMs,
+            durationMs = entry.durationMs,
         )
     }
 
@@ -580,7 +594,18 @@ class GeneratorPlayer : FullScreenPlayer() {
         val now = System.currentTimeMillis()
         if (!force && now - lastHistoryWrite < 10_000L) return
         lastHistoryWrite = now
-        currentHistory = entry.copy(
+        currentHistory = WatchHistoryEntry(
+            sessionId = entry.sessionId,
+            parentId = entry.parentId,
+            episodeId = entry.episodeId,
+            title = entry.title,
+            apiName = entry.apiName,
+            episode = entry.episode,
+            season = entry.season,
+            posterUrl = entry.posterUrl,
+            source = entry.source,
+            sourceName = entry.sourceName,
+            startedAt = entry.startedAt,
             updatedAt = now,
             positionMs = position.coerceAtLeast(0L),
             durationMs = duration.coerceAtLeast(0L),
@@ -615,11 +640,11 @@ class GeneratorPlayer : FullScreenPlayer() {
 
         currentSelectedLink = link
         val onlineLink = link.first
-        rememberSource(onlineLink)
         if (currentHistory == null || !sameEpisode) {
             beginHistory(onlineLink)
         } else {
             updateHistorySource(onlineLink)
+            preferredSavedForSession = false
         }
         //  setEpisodes(viewModel.getAllMeta() ?: emptyList())
         setPlayerDimen(null)
@@ -1860,6 +1885,10 @@ class GeneratorPlayer : FullScreenPlayer() {
             nextMeta
         )
         updateHistory(position, duration)
+        if (!preferredSavedForSession && position > 5_000L) {
+            preferredSavedForSession = true
+            rememberSource(currentSelectedLink?.first)
+        }
 
         var isOpVisible = false
         when (val meta = currentMeta) {

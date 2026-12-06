@@ -860,7 +860,19 @@ object DataStoreHelper {
         setKey(folder, preferredSourceKey(parentId, episodeId), entry)
         // A title level preference lets the next episode start with the same provider.
         if (episodeId != null) {
-            setKey(folder, preferredSourceKey(parentId, null), entry.copy(episodeId = null))
+            setKey(
+                folder,
+                preferredSourceKey(parentId, null),
+                PreferredSource(
+                    parentId = parentId,
+                    episodeId = null,
+                    source = source,
+                    name = name ?: "",
+                    quality = quality,
+                    type = type,
+                    updatedAt = entry.updatedAt,
+                ),
+            )
         }
     }
 
