@@ -35,7 +35,7 @@
                 android:layout_gravity="end|center_vertical"
                 android:layout_marginStart="10dp"
                 android:background="?selectableItemBackgroundBorderless"
-                android:contentDescription="@string/change_providers_img_des"
+                android:contentDescription="@string/voice_search"
                 android:src="@drawable/ic_mic"
                 app:tint="?attr/textColor" />
 

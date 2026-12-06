@@ -457,8 +457,9 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
                     searchHistoryRecycler.isVisible = showHistory
                     searchMasterRecycler.isVisible = !showHistory && isAdvancedSearch
                     searchAutofitResults.isVisible = !showHistory && !isAdvancedSearch
-                    // Hide suggestions when showing history or showing search results
-                    searchSuggestionsRecycler.isVisible = !showHistory && isSearchSuggestionsEnabled
+                    // Suggestions are shown by the observer only when there is data,
+                    // so an empty card never flashes while typing.
+                    if (showHistory) searchSuggestionsRecycler.isVisible = false
                 }
 
                 return true
@@ -668,19 +669,24 @@ class SearchFragment : BaseFragment<FragmentSearchBinding>(
             }
         }
 
+        var lastHistorySize = -1
         observe(searchViewModel.currentHistory) { list ->
             (binding.searchHistoryRecycler.adapter as? SearchHistoryAdaptor?)?.submitList(list)
-             // Scroll to top to show newest items (list is sorted by newest first)
-            if (list.isNotEmpty()) {
+            // Scroll to top for the first load and when a new search is added,
+            // but not when an item is removed.
+            if (list.isNotEmpty() && (lastHistorySize == -1 || list.size > lastHistorySize)) {
                 binding.searchHistoryRecycler.scrollToPosition(0)
             }
+            lastHistorySize = list.size
         }
 
         // Observe search suggestions
         observe(searchViewModel.searchSuggestions) { suggestions ->
-            val hasSuggestions = suggestions.isNotEmpty()
+            // Keep the card compact so it never squeezes the results area.
+            val shownSuggestions = suggestions.take(6)
+            val hasSuggestions = shownSuggestions.isNotEmpty()
             binding.searchSuggestionsRecycler.isVisible = hasSuggestions
-            (binding.searchSuggestionsRecycler.adapter as? SearchSuggestionAdapter?)?.submitList(suggestions)
+            (binding.searchSuggestionsRecycler.adapter as? SearchSuggestionAdapter?)?.submitList(shownSuggestions)
 
             // On non-phone layouts, redirect focus and handle back button
             if (!isLayout(PHONE)) {

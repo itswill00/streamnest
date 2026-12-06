@@ -123,7 +123,7 @@
                     android:layout_height="44dp"
                     android:layout_marginStart="8dp"
                     android:background="@drawable/bg_icon_button"
-                    android:contentDescription="@string/change_providers_img_des"
+                    android:contentDescription="@string/voice_search"
                     android:padding="11dp"
                     android:src="@drawable/ic_mic"
                     app:tint="?attr/textColor" />
