@@ -46,9 +46,6 @@ import com.lagradost.cloudstream3.R
 import com.mihon.presentation.LocalBackPress
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
-import java.text.SimpleDateFormat
-import java.util.Date
-import java.util.Locale
 
 @Composable
 fun StatsScreen() {
@@ -479,7 +476,7 @@ private fun RecentRow(item: RecentWatch) {
                     )
                 }
                 Text(
-                    SimpleDateFormat("d MMM", Locale.getDefault()).format(Date(item.updatedAt)),
+                    item.dateLabel,
                     style = MaterialTheme.typography.labelSmall,
                     color = scheme.onSurfaceVariant,
                 )

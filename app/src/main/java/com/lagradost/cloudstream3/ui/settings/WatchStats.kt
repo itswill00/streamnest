@@ -28,6 +28,7 @@ data class RecentWatch(
     val updatedAt: Long,
     val progress: Float,
     val sourceName: String?,
+    val dateLabel: String,
 )
 
 data class WatchStats(
@@ -210,6 +211,8 @@ object WatchStatsBuilder {
                             (entry.positionMs.toFloat() / entry.durationMs).coerceIn(0f, 1f)
                         } else 0f,
                         sourceName = entry.sourceName ?: entry.source,
+                        dateLabel = SimpleDateFormat("d MMM", Locale.getDefault())
+                            .format(Date(entry.updatedAt)),
                     )
                 }
         }
@@ -228,6 +231,8 @@ object WatchStatsBuilder {
                     (pos.position.toFloat() / pos.duration).coerceIn(0f, 1f)
                 } else 0f,
                 sourceName = null,
+                dateLabel = SimpleDateFormat("d MMM", Locale.getDefault())
+                    .format(Date(resume.updateTime)),
             )
         }
     }
