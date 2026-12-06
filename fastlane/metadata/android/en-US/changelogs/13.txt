@@ -1,0 +1,3 @@
+- Home no longer shows a search bar, use the Search tab instead
+- Switched to the iOS 16 SF Pro Text and SF Pro Display regular family
+- Fonts are subset so the APK stays light
