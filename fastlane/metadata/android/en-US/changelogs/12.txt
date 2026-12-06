@@ -1,0 +1,3 @@
+- Hero artwork is no longer covered by the brand card or profile photo
+- Removed the extra top scrim so more of the poster stays visible
+- Profile switching stays available from Settings and the fallback header
