@@ -1,0 +1,3 @@
+- Player remembers the last working source for each title and episode
+- Watch sessions are recorded locally with source and progress
+- Settings has a new Statistics page with watch time, activity, top sources and recent watches
