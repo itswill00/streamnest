@@ -69,6 +69,10 @@ The scale is intentionally narrow:
 - **Sections**: sentence-case SF Pro Display headings without decorative rules.
 - **Settings**: the main screen is a stack of rounded category rows, followed
   by preference screens with bold SF Pro Text titles and secondary summaries.
+- **Downloads**: an editorial header with a device storage meter, an open file
+  action and a saffron stream action. Saved titles use poster rows with a
+  Series or Movie label, episode count and size, and the queue sits in a
+  floating pill above the navigation dock.
 - **Empty states**: SF Pro Display copy, saffron icon, and a clear next action.
 
 ## Rules

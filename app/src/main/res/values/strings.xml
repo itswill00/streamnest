@@ -76,8 +76,10 @@
     <string name="download_canceled">Download Canceled</string>
     <string name="download_done">Download Done</string>
     <string name="downloads_delete_select">Select Items to Delete</string>
-    <string name="downloads_empty">There are currently no downloads.</string>
-    <string name="queue_empty_message">There are currently no queued downloads.</string>
+    <string name="downloads_empty">Download a movie or episode and it will wait here, ready for the road.</string>
+    <string name="downloads_empty_title">Nothing saved yet</string>
+    <string name="queue_empty_message">Downloads you start will line up here.</string>
+    <string name="queue_empty_title">Queue is clear</string>
     <string name="offline_file">Available for watching offline</string>
     <string name="select_all">Select All</string>
     <string name="deselect_all">Deselect All</string>
@@ -90,7 +92,7 @@
     <string name="error_file_invalid_toast">Download source is invalid. Try another source.</string>
     <string name="error_settings_invalid_toast">Invalid download settings.</string>
     <string name="links_reloaded_toast">Links Reloaded</string>
-    <string name="download_storage_text">Internal Storage</string>
+    <string name="download_storage_text">Device storage</string>
     <string name="app_dubbed_text">Dub</string>
     <string name="app_subbed_text">Sub</string>
     <string name="popup_delete_file">Delete File</string>
@@ -286,7 +288,8 @@
     <string name="action_default">Default</string>
     <string name="free_storage">Free</string>
     <string name="used_storage">Used</string>
-    <string name="app_storage">App</string>
+    <string name="other_storage">Other</string>
+    <string name="app_storage">Downloads</string>
     <!--plural-->
     <string name="movies">Movies</string>
     <string name="tv_series">TV Series</string>
@@ -847,4 +850,18 @@
     <string name="settings_subtitle">Make StreamNest yours</string>
     <string name="category_stats">Statistics</string>
     <string name="stats_subtitle">Watch time, sources and history</string>
+    <string name="downloads_subtitle">Saved for offline. Ready when you are.</string>
+    <string name="downloads_saved_heading">On this device</string>
+    <string name="download_stream_action">Stream a link</string>
+    <string name="download_badge_series">SERIES</string>
+    <string name="download_badge_movie">MOVIE</string>
+    <string name="download_open_series">Open series</string>
+    <plurals name="downloaded_titles">
+        <item quantity="one">%d title</item>
+        <item quantity="other">%d titles</item>
+    </plurals>
+    <plurals name="downloaded_episodes">
+        <item quantity="one">%d episode</item>
+        <item quantity="other">%d episodes</item>
+    </plurals>
 </resources>

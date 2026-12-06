@@ -6,7 +6,6 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.content.Intent.FLAG_GRANT_READ_URI_PERMISSION
-import android.os.Build
 import android.text.format.Formatter.formatShortFileSize
 import android.view.View
 import android.widget.LinearLayout
@@ -62,6 +61,9 @@ class DownloadFragment : BaseFragment<FragmentDownloadsBinding>(
     private val downloadViewModel: DownloadViewModel by activityViewModels()
     private val downloadQueueViewModel: DownloadQueueViewModel by activityViewModels()
 
+    private var usedBytes: Long = 0L
+    private var downloadBytes: Long = 0L
+
     private fun View.setLayoutWidth(weight: Long) {
         val param = LinearLayout.LayoutParams(
             0,
@@ -92,8 +94,15 @@ class DownloadFragment : BaseFragment<FragmentDownloadsBinding>(
         observe(downloadViewModel.headerCards) { cards ->
             when (cards) {
                 is Resource.Success -> {
+                    val titles = cards.value.size
                     (binding.downloadList.adapter as? DownloadAdapter)?.submitList(cards.value)
-                    binding.textNoDownloads.isVisible = cards.value.isEmpty()
+                    binding.textNoDownloads.isVisible = titles == 0
+                    binding.downloadSectionHeader.isVisible = titles > 0
+                    binding.downloadSectionCount.text = resources.getQuantityString(
+                        R.plurals.downloaded_titles,
+                        titles,
+                        titles
+                    )
                     binding.downloadLoading.isVisible = false
                     binding.downloadList.isVisible = true
                 }
@@ -101,13 +110,37 @@ class DownloadFragment : BaseFragment<FragmentDownloadsBinding>(
                 is Resource.Loading -> {
                     binding.downloadList.isVisible = false
                     binding.downloadLoading.isVisible = true
+                    binding.textNoDownloads.isGone = true
+                    binding.downloadSectionHeader.isGone = true
                 }
 
                 is Resource.Failure -> {
                     binding.downloadList.isVisible = true
                     binding.downloadLoading.isVisible = false
+                    binding.downloadSectionHeader.isGone = true
                 }
             }
+        }
+
+        // Downloads are part of the used space, so the meter splits the used
+        // bytes into StreamNest downloads and everything else. Adding used and
+        // download bytes directly would count the downloads twice.
+        fun updateStorageBar() {
+            val downloads = downloadBytes.coerceIn(0L, usedBytes)
+            updateStorageInfo(
+                binding.root.context,
+                (usedBytes - downloads).coerceAtLeast(0L),
+                R.string.other_storage,
+                binding.downloadUsedTxt,
+                binding.downloadUsed
+            )
+            updateStorageInfo(
+                binding.root.context,
+                downloads,
+                R.string.app_storage,
+                binding.downloadAppTxt,
+                binding.downloadApp
+            )
         }
 
         observe(downloadViewModel.availableBytes) {
@@ -120,13 +153,8 @@ class DownloadFragment : BaseFragment<FragmentDownloadsBinding>(
             )
         }
         observe(downloadViewModel.usedBytes) {
-            updateStorageInfo(
-                binding.root.context,
-                it,
-                R.string.used_storage,
-                binding.downloadUsedTxt,
-                binding.downloadUsed
-            )
+            usedBytes = it
+            updateStorageBar()
 
             val hasBytes = it > 0
             if (hasBytes) {
@@ -137,13 +165,8 @@ class DownloadFragment : BaseFragment<FragmentDownloadsBinding>(
             binding.downloadLoadingBytes.isGone = hasBytes
         }
         observe(downloadViewModel.downloadBytes) {
-            updateStorageInfo(
-                binding.root.context,
-                it,
-                R.string.app_storage,
-                binding.downloadAppTxt,
-                binding.downloadApp
-            )
+            downloadBytes = it
+            updateStorageBar()
         }
         observe(downloadQueueViewModel.childCards) { cards ->
             val size = cards.currentDownloads.size + cards.queue.size
@@ -232,6 +255,7 @@ class DownloadFragment : BaseFragment<FragmentDownloadsBinding>(
         }
 
         binding.apply {
+            downloadActionRow.isGone = isLayout(TV)
             openLocalVideoButton.apply {
                 isGone = isLayout(TV)
                 setOnClickListener { openLocalVideo() }
@@ -250,12 +274,6 @@ class DownloadFragment : BaseFragment<FragmentDownloadsBinding>(
 
             downloadStreamButtonTv.setOnClickListener { showStreamInputDialog(it.context) }
             steamImageviewHolder.isVisible = isLayout(TV)
-        }
-
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.M) {
-            binding.downloadList.setOnScrollChangeListener { _, _, scrollY, _, oldScrollY ->
-                handleScroll(scrollY - oldScrollY)
-            }
         }
 
         context?.let { downloadViewModel.updateHeaderList(it) }
@@ -367,14 +385,6 @@ class DownloadFragment : BaseFragment<FragmentDownloadsBinding>(
         binding.hlsSwitch.isChecked = safe {
             URI(text).path?.substringAfterLast(".")?.contains("m3u")
         } == true
-    }
-
-    private fun handleScroll(dy: Int) {
-        if (dy > 0) {
-            binding?.downloadStreamButton?.shrink()
-        } else if (dy < -5) {
-            binding?.downloadStreamButton?.extend()
-        }
     }
 
     // Open local video from files using content provider x safeFile
