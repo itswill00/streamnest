@@ -171,48 +171,6 @@
     </LinearLayout>
 
     <LinearLayout
-        android:id="@+id/home_search_holder"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingStart="@dimen/screen_padding"
-        android:paddingTop="16dp"
-        android:paddingEnd="@dimen/screen_padding"
-        android:paddingBottom="8dp">
-
-        <FrameLayout
-            android:layout_width="match_parent"
-            android:layout_height="54dp"
-            android:background="@drawable/bg_search_pill"
-            android:paddingStart="4dp"
-            android:paddingEnd="4dp">
-
-            <androidx.appcompat.widget.SearchView
-                android:id="@+id/home_search"
-                android:layout_width="match_parent"
-                android:layout_height="match_parent"
-                android:layout_gravity="center_vertical"
-                android:background="@null"
-                android:editTextColor="?attr/textColor"
-                android:focusable="true"
-                android:focusableInTouchMode="true"
-                android:iconifiedByDefault="false"
-                android:imeOptions="actionSearch"
-                android:inputType="text"
-                android:padding="0dp"
-                android:textColor="?attr/textColor"
-                android:textColorHint="?attr/grayTextColor"
-                app:closeIcon="@drawable/ic_baseline_close_24"
-                app:iconifiedByDefault="false"
-                app:queryBackground="@color/transparent"
-                app:queryHint="@string/search_hint"
-                app:searchIcon="@drawable/search_icon"
-                app:submitBackground="@color/transparent"
-                tools:ignore="RtlSymmetry" />
-        </FrameLayout>
-    </LinearLayout>
-
-    <LinearLayout
         android:id="@+id/home_watch_holder"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
