@@ -66,10 +66,10 @@ The scale is intentionally narrow:
   editorial title, saffron play action, and pill search below the artwork.
 - **Cards**: poster first, with a warm scrim and compact metadata. Library cards
   put the title below the poster; search and home cards keep it over the image.
-- **Sections**: sentence-case Fraunces headings without decorative rules.
+- **Sections**: sentence-case SF Pro Display headings without decorative rules.
 - **Settings**: the main screen is a stack of rounded category rows, followed
-  by preference screens with bold Sora titles and secondary summaries.
-- **Empty states**: Fraunces copy, saffron icon, and a clear next action.
+  by preference screens with bold SF Pro Text titles and secondary summaries.
+- **Empty states**: SF Pro Display copy, saffron icon, and a clear next action.
 
 ## Rules
 
