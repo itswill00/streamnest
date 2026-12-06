@@ -12,6 +12,7 @@ import androidx.viewbinding.ViewBinding
 import com.lagradost.cloudstream3.R
 import com.lagradost.cloudstream3.databinding.DownloadChildEpisodeBinding
 import com.lagradost.cloudstream3.databinding.DownloadHeaderEpisodeBinding
+import com.lagradost.cloudstream3.isEpisodeBased
 import com.lagradost.cloudstream3.mvvm.logError
 import com.lagradost.cloudstream3.ui.NoStateAdapter
 import com.lagradost.cloudstream3.ui.ViewHolderState
@@ -125,6 +126,10 @@ class DownloadAdapter(
                 }
             }
             downloadHeaderTitle.text = data.name
+            downloadHeaderBadge.setText(
+                if (data.type.isEpisodeBased()) R.string.download_badge_series
+                else R.string.download_badge_movie
+            )
             val formattedSize = formatShortFileSize(binding.root.context, card.totalBytes)
 
             if (card.child != null) {
