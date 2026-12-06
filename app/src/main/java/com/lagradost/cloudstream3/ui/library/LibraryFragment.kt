@@ -186,9 +186,8 @@ class LibraryFragment : BaseFragment<FragmentLibraryBinding>(
 
                 binding.mainSearch.removeCallbacks(searchDebounce)
 
-                // Delay the execution of the search operation by 1 second (adjust as needed)
-                // this prevents running search when the user is typing
-                binding.mainSearch.postDelayed(searchDebounce, 1000)
+                // Short debounce: the list filters while typing without a request per key.
+                binding.mainSearch.postDelayed(searchDebounce, 300)
 
                 return true
             }
