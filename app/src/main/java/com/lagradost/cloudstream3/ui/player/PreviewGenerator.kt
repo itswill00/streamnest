@@ -207,15 +207,19 @@ class PreviewGenerator : IPreviewGenerator {
 
         when (link.type) {
             ExtractorLinkType.M3U8 -> {
-                currentGenerator = M3u8PreviewGenerator(params).apply {
-                    load(url = link.url, headers = link.getAllHeaders())
-                }
+                // HLS previews fetch individual remote segments with MediaMetadataRetriever.
+                // On real networks those binder calls can take seconds each, which stalls
+                // playback and causes the seekbar preview to fight the player for resources.
+                Log.i("PreviewImg", "Skipping preview generation for HLS stream")
+                currentGenerator = NoPreviewGenerator()
             }
 
             ExtractorLinkType.VIDEO -> {
-                currentGenerator = Mp4PreviewGenerator(params).apply {
-                    load(url = link.url, headers = link.getAllHeaders())
-                }
+                // Remote MP4 previews use the same MediaMetadataRetriever pipeline. A slow
+                // network turns each frame into a multi second binder call, so only local
+                // downloads generate thumbnails now.
+                Log.i("PreviewImg", "Skipping preview generation for remote video")
+                currentGenerator = NoPreviewGenerator()
             }
 
             else -> {
