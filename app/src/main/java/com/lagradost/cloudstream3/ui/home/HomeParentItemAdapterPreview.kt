@@ -56,7 +56,6 @@ import com.lagradost.cloudstream3.utils.DataStoreHelper
 import com.lagradost.cloudstream3.utils.ImageLoader.loadImage
 import com.lagradost.cloudstream3.utils.SingleSelectionHelper.showBottomDialog
 import com.lagradost.cloudstream3.utils.SingleSelectionHelper.showOptionSelectStringRes
-import com.lagradost.cloudstream3.utils.UIHelper.fixPaddingStatusbarMargin
 import com.lagradost.cloudstream3.utils.UIHelper.fixPaddingStatusbarView
 import com.lagradost.cloudstream3.utils.UIHelper.populateChips
 import androidx.core.graphics.toColorInt
@@ -324,16 +323,10 @@ class HomeParentItemAdapterPreview(
         private val bookmarkRecyclerView: RecyclerView =
             itemView.findViewById(R.id.home_bookmarked_child_recyclerview)
 
-        private val headProfilePic: ImageView? = itemView.findViewById(R.id.home_head_profile_pic)
-        private val headProfilePicCard: View? =
-            itemView.findViewById(R.id.home_head_profile_padding)
-
         private val alternateHeadProfilePic: ImageView? =
             itemView.findViewById(R.id.alternate_home_head_profile_pic)
         private val alternateHeadProfilePicCard: View? =
             itemView.findViewById(R.id.alternate_home_head_profile_padding)
-
-        private val topPadding: View? = itemView.findViewById(R.id.home_padding)
 
         private val alternativeAccountPadding: View? =
             itemView.findViewById(R.id.alternative_account_padding)
@@ -528,8 +521,6 @@ class HomeParentItemAdapterPreview(
                 nextRight = FOCUS_SELF
             )
 
-            fixPaddingStatusbarMargin(topPadding)
-
             for ((chip, watch) in toggleList) {
                 chip.isChecked = false
                 chip.setOnCheckedChangeListener { _, isChecked ->
@@ -543,16 +534,10 @@ class HomeParentItemAdapterPreview(
                 }
             }
 
-            headProfilePicCard?.isGone = isLayout(TV or EMULATOR)
             alternateHeadProfilePicCard?.isGone = isLayout(TV or EMULATOR)
 
-            (headProfilePic ?: alternateHeadProfilePic)?.observe(viewModel.currentAccount) { currentAccount ->
-                headProfilePic?.loadImage(currentAccount?.image)
+            alternateHeadProfilePic?.observe(viewModel.currentAccount) { currentAccount ->
                 alternateHeadProfilePic?.loadImage(currentAccount?.image)
-            }
-
-            headProfilePicCard?.setOnClickListener {
-                activity?.showAccountSelectLinear()
             }
 
             fun showAccountEditBox(context: Context): Boolean {
@@ -577,10 +562,6 @@ class HomeParentItemAdapterPreview(
             alternateHeadProfilePicCard?.setOnLongClickListener {
                 showAccountEditBox(it.context)
             }
-            headProfilePicCard?.setOnLongClickListener {
-                showAccountEditBox(it.context)
-            }
-
             alternateHeadProfilePicCard?.setOnClickListener {
                 activity?.showAccountSelectLinear()
             }
