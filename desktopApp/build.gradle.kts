@@ -35,13 +35,20 @@ tasks.withType<JavaExec> {
     jvmArgs("--enable-native-access=ALL-UNNAMED")
 }
 
+// Android release names use four segments (1.6.1.15). jpackage only accepts
+// three, so the desktop bundle keeps the marketing version and drops the build.
+val desktopPackageVersion = libs.versions.versionName.get()
+    .split('.')
+    .take(3)
+    .joinToString(".")
+
 compose.desktop {
     application {
         mainClass = "com.lagradost.cloudstream4.MainKt"
         nativeDistributions {
             targetFormats(TargetFormat.Dmg, TargetFormat.Msi, TargetFormat.Deb)
             packageName = "CloudStream"
-            packageVersion = libs.versions.versionName.get()
+            packageVersion = desktopPackageVersion
 
             val iconsRoot = project.file("src/desktop-icons")
             macOS {
