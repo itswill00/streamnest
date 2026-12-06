@@ -8,23 +8,6 @@
     android:layout_height="match_parent"
     android:background="?attr/primaryBlackBackground">
 
-    <TextView
-        android:id="@+id/empty_list_textview"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="center"
-        android:layout_margin="32dp"
-        android:fontFamily="@font/streamnest_display"
-        android:gravity="center"
-        android:drawablePadding="16dp"
-        android:lineSpacingExtra="5dp"
-        android:textColor="?attr/textColor"
-        android:textSize="22sp"
-        android:visibility="gone"
-        app:drawableTint="?attr/colorPrimary"
-        app:drawableTopCompat="@drawable/ic_baseline_bookmark_24"
-        tools:text="Nothing here yet"
-        tools:visibility="visible" />
 
     <com.google.android.material.appbar.AppBarLayout
         android:id="@+id/search_bar"
@@ -83,7 +66,7 @@
                     android:layout_height="44dp"
                     android:layout_marginStart="8dp"
                     android:background="@drawable/bg_icon_button"
-                    android:contentDescription="@string/change_providers_img_des"
+                    android:contentDescription="@string/sort"
                     android:padding="11dp"
                     android:src="@drawable/ic_baseline_sort_24"
                     android:visibility="gone"
@@ -134,7 +117,7 @@
                     android:layout_width="44dp"
                     android:layout_height="44dp"
                     android:background="@drawable/bg_icon_button"
-                    android:contentDescription="@string/change_providers_img_des"
+                    android:contentDescription="@string/change_layout"
                     android:nextFocusLeft="@id/main_search"
                     android:nextFocusRight="@id/main_search"
                     android:padding="11dp"
@@ -150,7 +133,8 @@
                 android:layout_marginTop="12dp"
                 android:background="?attr/primaryBlackBackground"
                 android:focusable="true"
-                android:paddingHorizontal="0dp"
+                android:paddingStart="0dp"
+                android:paddingEnd="0dp"
                 app:tabGravity="start"
                 app:tabIndicator="@drawable/indicator_background"
                 app:tabIndicatorColor="?attr/colorPrimary"
@@ -176,7 +160,7 @@
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:clipToPadding="false"
-            android:paddingBottom="16dp"
+            android:paddingBottom="80dp"
             tools:listitem="@layout/library_viewpager_page" />
 
         <LinearLayout
@@ -213,6 +197,64 @@
         </LinearLayout>
 
     </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/empty_state"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:paddingStart="32dp"
+        android:paddingTop="24dp"
+        android:paddingEnd="32dp"
+        android:paddingBottom="24dp"
+        android:visibility="gone"
+        tools:visibility="gone">
+
+        <ImageView
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:background="@drawable/bg_empty_icon"
+            android:contentDescription="@null"
+            android:importantForAccessibility="no"
+            android:padding="22dp"
+            android:src="@drawable/ic_baseline_bookmark_24"
+            app:tint="?attr/colorPrimary" />
+
+        <TextView
+            android:id="@+id/empty_state_title"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:fontFamily="@font/streamnest_display"
+            android:gravity="center"
+            android:textColor="?attr/textColor"
+            android:textSize="24sp"
+            tools:text="Your shelf is empty" />
+
+        <TextView
+            android:id="@+id/empty_state_message"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:fontFamily="@font/streamnest_sans"
+            android:gravity="center"
+            android:lineSpacingExtra="4dp"
+            android:maxWidth="300dp"
+            android:textColor="?attr/grayTextColor"
+            android:textSize="14sp"
+            tools:text="Bookmark a title and it will wait here." />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/empty_state_action"
+            style="@style/WhiteButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/browse_providers"
+            app:icon="@drawable/ic_baseline_extension_24" />
+    </LinearLayout>
 
     <FrameLayout
         android:layout_width="match_parent"

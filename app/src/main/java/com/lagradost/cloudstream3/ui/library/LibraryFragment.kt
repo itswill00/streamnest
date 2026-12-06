@@ -100,8 +100,15 @@ class LibraryFragment : BaseFragment<FragmentLibraryBinding>(
     private var tabLayoutMediator: TabLayoutMediator? = null
     private var tabSelectedListener: TabLayout.OnTabSelectedListener? = null
 
+    private val searchDebounce = Runnable {
+        binding?.mainSearch?.query?.toString()?.let { query ->
+            libraryViewModel.sort(ListSorting.Query, query)
+        }
+    }
+
     override fun onDestroyView() {
         uiHandler.removeCallbacksAndMessages(null)
+        binding?.mainSearch?.removeCallbacks(searchDebounce)
         tabLayoutMediator?.detach()
         tabLayoutMediator = null
         tabSelectedListener?.let { listener ->
@@ -161,11 +168,6 @@ class LibraryFragment : BaseFragment<FragmentLibraryBinding>(
                 }
             }
 
-        val searchCallback = Runnable {
-            val newText = binding.mainSearch.query.toString()
-            libraryViewModel.sort(ListSorting.Query, newText)
-        }
-
         binding.mainSearch.setOnQueryTextListener(object : SearchView.OnQueryTextListener {
             override fun onQueryTextSubmit(query: String?): Boolean {
                 libraryViewModel.sort(ListSorting.Query, query)
@@ -182,11 +184,11 @@ class LibraryFragment : BaseFragment<FragmentLibraryBinding>(
                     return true
                 }
 
-                binding.mainSearch.removeCallbacks(searchCallback)
+                binding.mainSearch.removeCallbacks(searchDebounce)
 
                 // Delay the execution of the search operation by 1 second (adjust as needed)
                 // this prevents running search when the user is typing
-                binding.mainSearch.postDelayed(searchCallback, 1000)
+                binding.mainSearch.postDelayed(searchDebounce, 1000)
 
                 return true
             }
@@ -335,7 +337,7 @@ class LibraryFragment : BaseFragment<FragmentLibraryBinding>(
         }
 
         binding.apply {
-            viewpager.offscreenPageLimit = 2
+            viewpager.offscreenPageLimit = 1
             viewpager.reduceDragSensitivity()
             searchBar.setExpanded(true)
         }
@@ -347,7 +349,7 @@ class LibraryFragment : BaseFragment<FragmentLibraryBinding>(
                     context?.let { LoadingPosterAdapter(it, 6 * 3) }
                 libraryLoadingOverlay.isVisible = true
                 libraryLoadingShimmer.startShimmer()
-                emptyListTextview.isVisible = false
+                emptyState.isVisible = false
             }
         }
 
@@ -367,12 +369,20 @@ class LibraryFragment : BaseFragment<FragmentLibraryBinding>(
                     val showNotice = pages.all { it.items.isEmpty() }
 
                     binding.apply {
-                        emptyListTextview.isVisible = showNotice
+                        emptyState.isVisible = showNotice
+                        sortFab.isVisible = !showNotice && isLayout(PHONE)
                         if (showNotice) {
-                            if (libraryViewModel.availableApiNames.size > 1) {
-                                emptyListTextview.setText(R.string.empty_library_logged_in_message)
-                            } else {
-                                emptyListTextview.setText(R.string.empty_library_no_accounts_message)
+                            val hasProviders = libraryViewModel.availableApiNames.size > 1
+                            emptyStateTitle.setText(
+                                if (hasProviders) R.string.empty_library_title
+                                else R.string.empty_library_no_providers_title
+                            )
+                            emptyStateMessage.setText(
+                                if (hasProviders) R.string.empty_library_logged_in_message
+                                else R.string.empty_library_no_accounts_message
+                            )
+                            emptyStateAction.setOnClickListener {
+                                providerSelector.performClick()
                             }
                         }
 

@@ -634,6 +634,9 @@
     <string name="delayed_update_notice">App will be updated upon exit</string>
     <string name="sort_by">Sort by</string>
     <string name="sort">Sort</string>
+    <string name="change_layout">Change layout</string>
+    <string name="browse_providers">Browse providers</string>
+    <string name="voice_search">Voice search</string>
     <string name="sort_rating_desc">Rating (High to Low)</string>
     <string name="sort_rating_asc">Rating (Low to High)</string>
     <string name="sort_updated_new">Updated (New to Old)</string>
@@ -654,6 +657,8 @@
     <string name="empty_library_no_accounts_message">Your library is empty :(
 \nLog in on a library account or add shows to your local library.</string>
     <string name="empty_library_logged_in_message">This list is empty. Try switching to another one.</string>
+    <string name="empty_library_title">Your shelf is empty</string>
+    <string name="empty_library_no_providers_title">No providers yet</string>
     <string name="safe_mode_file">Safe mode file found!\nNot loading any extensions on startup until file is removed.</string>
     <string name="revert">Revert</string>
     <string name="subscription_in_progress_notification">Updating subscribed shows</string>
