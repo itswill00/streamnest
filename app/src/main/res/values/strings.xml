@@ -845,4 +845,5 @@
     <string name="search_subtitle">Find something to watch</string>
     <string name="library_subtitle">Everything you saved, in one place</string>
     <string name="settings_subtitle">Make StreamNest yours</string>
+    <string name="category_stats">Statistics</string>
 </resources>
