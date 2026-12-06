@@ -876,7 +876,6 @@ class ResultFragmentTv : BaseFragment<FragmentResultTvBinding>(
                         resultMetaContentRating.setText(d.contentRatingText)
                         resultNextAiring.setText(d.nextAiringEpisode)
                         resultNextAiringTime.setText(d.nextAiringDate)
-                        resultPoster.loadImage(d.posterImage, headers = d.posterHeaders)
 
                         var isExpanded = false
                         resultDescription.apply {
