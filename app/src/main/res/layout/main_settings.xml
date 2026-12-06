@@ -85,12 +85,6 @@
             </LinearLayout>
 
             <TextView
-                android:id="@+id/settings_stats"
-                style="@style/SettingsCategory"
-                android:nextFocusDown="@id/settings_general"
-                android:text="@string/category_stats" />
-
-            <TextView
                 android:id="@+id/settings_general"
 
                 style="@style/SettingsCategory"

@@ -179,6 +179,13 @@ object SettingsFragmentScreen : Screen {
             )
         ),
         SettingsNavigation(
+            title = R.string.category_stats,
+            navigation = R.id.action_navigation_global_to_navigation_stats,
+            screen = null,
+            icon = R.drawable.ic_baseline_equalizer_24,
+            subtitle = persistentListOf(R.string.stats_subtitle)
+        ),
+        SettingsNavigation(
             title = R.string.pref_category_extensions,
             navigation = R.id.action_navigation_global_to_navigation_settings_extensions,
             screen = null,

@@ -846,4 +846,5 @@
     <string name="library_subtitle">Everything you saved, in one place</string>
     <string name="settings_subtitle">Make StreamNest yours</string>
     <string name="category_stats">Statistics</string>
+    <string name="stats_subtitle">Watch time, sources and history</string>
 </resources>
