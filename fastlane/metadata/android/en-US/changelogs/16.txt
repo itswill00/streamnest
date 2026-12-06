@@ -1,0 +1,4 @@
+- Downloads has a new editorial header with a device storage meter
+- Saved titles show a Series or Movie label, episode count and size
+- The queue is now a floating pill above the navigation dock
+- Episode and queue screens match the warmer look
