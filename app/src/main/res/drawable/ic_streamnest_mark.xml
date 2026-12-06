@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tight version of the StreamNest mark for in-app use, cropped to the twigs. -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="49dp"
+    android:height="58dp"
+    android:viewportWidth="49"
+    android:viewportHeight="58">
+
+    <path
+        android:pathData="M8,7 Q5,29 8,51"
+        android:fillColor="#00000000"
+        android:strokeColor="#F2B35C"
+        android:strokeWidth="9"
+        android:strokeLineCap="round" />
+
+    <path
+        android:pathData="M12,5 Q28,14 44,27"
+        android:fillColor="#00000000"
+        android:strokeColor="#F6C46E"
+        android:strokeWidth="9"
+        android:strokeLineCap="round" />
+
+    <path
+        android:pathData="M44,31 Q28,44 12,53"
+        android:fillColor="#00000000"
+        android:strokeColor="#DE9A42"
+        android:strokeWidth="9"
+        android:strokeLineCap="round" />
+</vector>

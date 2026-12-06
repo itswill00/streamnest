@@ -175,7 +175,7 @@ object AccountScreen {
                     verticalArrangement = Arrangement.Center
                 ) {
                     Icon(
-                        painter = painterResource(R.drawable.ic_launcher_foreground),
+                        painter = painterResource(R.drawable.ic_streamnest_mark),
                         contentDescription = null,
                         modifier = Modifier.size(88.dp),
                         tint = Color.Unspecified

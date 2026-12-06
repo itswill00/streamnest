@@ -75,6 +75,19 @@ The scale is intentionally narrow:
   floating pill above the navigation dock.
 - **Empty states**: SF Pro Display copy, saffron icon, and a clear next action.
 
+## Logo
+
+The StreamNest mark is a play triangle woven from three separate twigs. The
+open corners and the three warm tones keep it hand-made rather than a stock
+play button, and the gaps disappear cleanly at launcher size.
+
+- `ic_launcher_foreground.xml` is the padded adaptive foreground.
+- `ic_launcher_background_gradient.xml` is the deep ink radial glow.
+- `ic_cloudstream_monochrome.xml` is the themed icon layer.
+- `ic_streamnest_mark.xml` is the tight crop used inside the app, where the
+  adaptive padding would make the mark too small.
+- Legacy PNG launcher icons are generated from the same three twigs.
+
 ## Rules
 
 - Never use the old teal or navy values directly. Use theme attributes.
