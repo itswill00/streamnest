@@ -1,0 +1,4 @@
+- Search is one action row, giving results more room
+- Result pages put play and episodes before cast and tags
+- Result hero is shorter and the synopsis collapses to four lines
+- Library controls are grouped in the header and filter in 300ms
