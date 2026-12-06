@@ -1,0 +1,5 @@
+- Library empty state is visible and links straight to providers
+- Search suggestions stay compact and history keeps its place
+- Result screen skips a hidden poster download
+- Larger batch-download target and corrected accessibility labels
+- Player text follows light and AMOLED themes
