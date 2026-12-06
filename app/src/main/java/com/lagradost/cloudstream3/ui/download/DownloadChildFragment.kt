@@ -83,10 +83,19 @@ class DownloadChildFragment : BaseFragment<FragmentChildDownloadsBinding>(
                     if (cards.value.isEmpty()) {
                         dispatchBackPressed()
                     }
+                    val episodes = cards.value.size
+                    val totalBytes = cards.value.sumOf { it.totalBytes }
+                    binding.downloadChildToolbar.subtitle =
+                        resources.getQuantityString(
+                            R.plurals.downloaded_episodes,
+                            episodes,
+                            episodes
+                        ) + " · " + formatShortFileSize(binding.root.context, totalBytes)
                     (binding.downloadChildList.adapter as? DownloadAdapter)?.submitList(cards.value)
                 }
 
                 else -> {
+                    binding.downloadChildToolbar.subtitle = null
                     (binding.downloadChildList.adapter as? DownloadAdapter)?.submitList(null)
                 }
             }

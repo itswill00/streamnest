@@ -28,11 +28,34 @@ class DownloadQueueFragment :
         val clearQueueItem = binding.downloadQueueToolbar.menu?.findItem(R.id.cancel_all)
 
         observe(queueViewModel.childCards) { cards ->
-            val size = cards.queue.size + cards.currentDownloads.size
-            val isEmptyQueue = size == 0
+            val active = cards.currentDownloads.size
+            val queued = cards.queue.size
+            val isEmptyQueue = active + queued == 0
             binding.downloadQueueList.isGone = isEmptyQueue
             binding.textNoQueue.isGone = !isEmptyQueue
             clearQueueItem?.isVisible = !isEmptyQueue
+
+            val parts = mutableListOf<String>()
+            if (active > 0) {
+                parts.add(
+                    resources.getQuantityString(
+                        R.plurals.downloads_active,
+                        active,
+                        active
+                    )
+                )
+            }
+            if (queued > 0) {
+                parts.add(
+                    resources.getQuantityString(
+                        R.plurals.downloads_queued,
+                        queued,
+                        queued
+                    )
+                )
+            }
+            binding.downloadQueueToolbar.subtitle =
+                parts.takeIf { it.isNotEmpty() }?.joinToString(" · ")
 
             adapter.submitQueue(cards)
         }
