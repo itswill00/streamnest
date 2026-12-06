@@ -6,31 +6,27 @@ import androidx.compose.ui.text.font.FontFamily
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.em
 import com.lagradost.cloudstream4.generated.resources.Res
-import com.lagradost.cloudstream4.generated.resources.fraunces_medium
-import com.lagradost.cloudstream4.generated.resources.fraunces_semibold
-import com.lagradost.cloudstream4.generated.resources.sora_bold
-import com.lagradost.cloudstream4.generated.resources.sora_extrabold
-import com.lagradost.cloudstream4.generated.resources.sora_light
-import com.lagradost.cloudstream4.generated.resources.sora_medium
-import com.lagradost.cloudstream4.generated.resources.sora_regular
-import com.lagradost.cloudstream4.generated.resources.sora_semibold
+import com.lagradost.cloudstream4.generated.resources.sfpro_display_regular
+import com.lagradost.cloudstream4.generated.resources.sfpro_display_semibold
+import com.lagradost.cloudstream4.generated.resources.sfpro_text_bold
+import com.lagradost.cloudstream4.generated.resources.sfpro_text_medium
+import com.lagradost.cloudstream4.generated.resources.sfpro_text_regular
+import com.lagradost.cloudstream4.generated.resources.sfpro_text_semibold
 import org.jetbrains.compose.resources.Font
 
 /** StreamNest's type family: Sora, bundled under the SIL Open Font License. */
 object AppFont {
     val streamNestSans @Composable get() = FontFamily(
-        Font(Res.font.sora_light, weight = FontWeight.W300),
-        Font(Res.font.sora_regular, weight = FontWeight.W400),
-        Font(Res.font.sora_medium, weight = FontWeight.W500),
-        Font(Res.font.sora_semibold, weight = FontWeight.W600),
-        Font(Res.font.sora_bold, weight = FontWeight.W700),
-        Font(Res.font.sora_extrabold, weight = FontWeight.W800),
+        Font(Res.font.sfpro_text_regular, weight = FontWeight.W400),
+        Font(Res.font.sfpro_text_medium, weight = FontWeight.W500),
+        Font(Res.font.sfpro_text_semibold, weight = FontWeight.W600),
+        Font(Res.font.sfpro_text_bold, weight = FontWeight.W700),
     )
 
     /** Editorial display face for screen titles, hero titles and the wordmark. */
     val streamNestDisplay @Composable get() = FontFamily(
-        Font(Res.font.fraunces_medium, weight = FontWeight.Medium),
-        Font(Res.font.fraunces_semibold, weight = FontWeight.SemiBold),
+        Font(Res.font.sfpro_display_regular, weight = FontWeight.Normal),
+        Font(Res.font.sfpro_display_semibold, weight = FontWeight.SemiBold),
     )
 
     private val defaultTypography = Typography()

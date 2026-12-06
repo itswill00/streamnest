@@ -26,21 +26,27 @@ the warm text and accent.
 
 ## Type
 
-- **Fraunces** (SIL OFL) is the display face. It is used for the wordmark,
-  screen titles, hero titles, section headers and settings categories.
-- **Sora** (SIL OFL) is the interface face. It is used for body copy, labels,
-  metadata, buttons, fields, chips and player controls.
+StreamNest uses the **iOS 16 San Francisco** family, the same regular-spine
+system type Apple uses on iPhone.
+
+- **SF Pro Display** is used for screen titles, hero titles, section headers and
+  settings categories.
+- **SF Pro Text** is used for body copy, labels, metadata, buttons, fields,
+  chips and player controls.
+
+The bundled files are subset to Latin, Greek and Cyrillic, which keeps the whole
+family under 2 MB instead of shipping six full 2 MB desktop fonts.
 
 The scale is intentionally narrow:
 
 | Role | Size | Face |
 | --- | --- | --- |
-| Screen title | 32sp | Fraunces semibold |
-| Section title | 23sp | Fraunces semibold |
-| Hero title | 30sp | Fraunces semibold |
-| Card title | 13sp | Sora bold |
-| Body | 14-16sp | Sora regular |
-| Meta | 12sp | Sora medium |
+| Screen title | 32sp | SF Pro Display regular |
+| Section title | 23sp | SF Pro Display regular |
+| Hero title | 30sp | SF Pro Display regular |
+| Card title | 13sp | SF Pro Text semibold |
+| Body | 14-16sp | SF Pro Text regular |
+| Meta | 12sp | SF Pro Text medium |
 
 ## Shape and spacing
 
@@ -74,3 +80,4 @@ The scale is intentionally narrow:
 - Keep touch targets at `44dp` or larger.
 - Use the saffron accent for one primary action per screen, not for every icon.
 - Prefer space and type hierarchy over extra borders, badges and dividers.
+- Keep the bundled SF Pro files subset so the APK stays light.

@@ -1,0 +1,8 @@
+SF Pro Text and SF Pro Display
+Copyright Apple Inc.
+
+SF Pro is Apple's San Francisco system typeface. It is not distributed under
+an open source license. StreamNest uses a Latin, Greek and Cyrillic subset of
+the iOS 16 SF Pro Text and SF Pro Display regular, medium, semibold and bold
+faces for its interface. Refer to Apple's font license for the terms that apply
+to the font software.
